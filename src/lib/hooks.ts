@@ -54,6 +54,12 @@ export function useLoad<Data>(load: () => Promise<Data>): Loaded<Data> {
 }
 
 let lastQuestion = 0;
+let lastMessage: Promise<unknown> = Promise.resolve();
+
+/** Messages can overtake each other, and a late "stop" would silence the coach. */
+function tellCoach(send: () => Promise<unknown>): void {
+  lastMessage = lastMessage.then(send, send);
+}
 
 export interface Coaching {
   /** Missing until the engine has something useful to say about this position. */
@@ -88,15 +94,11 @@ export function useCoach(line: Line | null, choices: number): Coaching {
       if (!best || (event.depth < USEFUL_DEPTH && !event.finished)) return;
       setState({ line, advice: event, score: best.score, error: null });
     });
-    void backend.askCoach({
-      id,
-      startFen: line.start,
-      moves: [...line.moves],
-      choices,
-    });
+    const question = { id, startFen: line.start, moves: [...line.moves], choices };
+    tellCoach(() => backend.askCoach(question));
     return () => {
       stopListening();
-      void backend.stopCoach();
+      tellCoach(backend.stopCoach);
     };
   }, [line, choices]);
   const current = line !== null && state.line === line;
