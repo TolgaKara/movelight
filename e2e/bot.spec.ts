@@ -1,19 +1,27 @@
+import type { Page } from "@playwright/test";
+
 import { expect, open, sign, test } from "./test.ts";
 
-test("only an account with the title BOT may connect", async ({ page }) => {
-  await open(page, "Lichess bot");
-  await page.getByLabel("Access token").fill("lip_person");
+async function setUpBot(page: Page, token: string): Promise<void> {
+  await open(page, "Settings");
+  await page.getByRole("button", { name: "Set up a bot" }).click();
+  await page.getByLabel("Access token").fill(token);
   await page.getByRole("button", { name: "Connect the bot" }).click();
+}
+
+test("only an account with the title BOT may connect", async ({ page }) => {
+  await setUpBot(page, "lip_person");
   await expect(page.getByRole("alert")).toContainText("Me is not a bot account.");
   await expect(page.getByRole("button", { name: "Start the bot" })).toHaveCount(0);
 });
 
 test("the bot plays a game and stops after it", async ({ page, sites }) => {
-  await open(page, "Lichess bot");
-  await page.getByLabel("Access token").fill("lip_bot");
-  await page.getByRole("button", { name: "Connect the bot" }).click();
+  await setUpBot(page, "lip_bot");
   await page.getByRole("button", { name: "Start the bot" }).click();
   await expect(page.getByText("Connected to Lichess.")).toBeVisible();
+  // From now on, the bot has a place among the sections.
+  await open(page, "Today");
+  await open(page, "Lichess bot");
 
   // People are not welcome unless the player allows it.
   sites.send({

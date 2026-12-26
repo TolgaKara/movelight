@@ -1,7 +1,9 @@
 import { useApp } from "../lib/app.ts";
 import { backend } from "../lib/backend.ts";
+import { useStore } from "../lib/store.ts";
 import { Segments } from "../parts/segments.tsx";
 import { Toggle } from "../parts/toggle.tsx";
+import { botState } from "./bot-state.ts";
 
 const SOURCES = [
   {
@@ -32,8 +34,9 @@ const SOURCES = [
 ];
 
 export function SettingsScreen() {
-  const { overview, settings, update } = useApp();
+  const { overview, settings, update, go } = useApp();
   const { data } = overview;
+  const bot = useStore(botState).name;
   return (
     <div className="page settings">
       <h1>Settings</h1>
@@ -69,6 +72,24 @@ export function SettingsScreen() {
             update({ sound });
           }}
         />
+      </section>
+      <section className="stack">
+        <h2>Lichess bot</h2>
+        <p>
+          Stockfish can play on Lichess on its own. Lichess allows that only for
+          accounts with the title BOT.
+        </p>
+        <div className="row">
+          <button
+            type="button"
+            className="button"
+            onClick={() => {
+              go({ name: "bot" });
+            }}
+          >
+            {bot === null ? "Set up a bot" : `Go to ${bot}`}
+          </button>
+        </div>
       </section>
       <section className="stack">
         <h2>What is inside</h2>

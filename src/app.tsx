@@ -6,10 +6,11 @@ import { AppContext, type AppState, type Place } from "./lib/app.ts";
 import { backend, messageOf } from "./lib/backend.ts";
 import { useLoad } from "./lib/hooks.ts";
 import { enableSound } from "./lib/sound.ts";
+import { useStore } from "./lib/store.ts";
 import type { Appearance, Overview, Settings } from "./lib/types.ts";
 import { ErrorBoundary } from "./parts/error-boundary.tsx";
 import { Sign } from "./parts/sign.tsx";
-import { watchBot } from "./screens/bot-state.ts";
+import { botState, watchBot } from "./screens/bot-state.ts";
 import { BotScreen } from "./screens/bot.tsx";
 import { Checkmates } from "./screens/checkmates.tsx";
 import { Games } from "./screens/games.tsx";
@@ -50,6 +51,9 @@ function Shell({ overview }: { overview: Overview }) {
     count: 0,
   });
   const [problem, setProblem] = useState<string | null>(null);
+  // Hardly anybody has a bot. Without one, the way there leads through the settings.
+  const hasBot = useStore(botState).name !== null;
+  const sections = NAVIGATION.filter(({ name }) => name !== "bot" || hasBot);
   useTheme(settings.appearance);
   useEffect(() => {
     enableSound(settings.sound);
@@ -87,7 +91,7 @@ function Shell({ overview }: { overview: Overview }) {
       <div className="shell">
         <nav className="navigation" aria-label="Sections">
           <ul>
-            {NAVIGATION.map(({ name, label }) => (
+            {sections.map(({ name, label }) => (
               <li key={name}>
                 <button
                   type="button"

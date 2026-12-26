@@ -7,7 +7,6 @@ const SECTIONS = [
   "Tactics",
   "Checkmates",
   "My games",
-  "Lichess bot",
   "Settings",
 ];
 
@@ -24,8 +23,10 @@ test("settings are remembered", async ({ page }) => {
 
 test("every section fits into the smallest window", async ({ page }) => {
   await page.setViewportSize({ width: 940, height: 640 });
-  for (const section of SECTIONS) {
-    await open(page, section);
+  for (const section of [...SECTIONS, "Set up a bot"]) {
+    if (section === "Set up a bot")
+      await page.getByRole("button", { name: section }).click();
+    else await open(page, section);
     await expect(page.locator("main")).not.toBeEmpty();
     const { wide, high } = await page.evaluate(() => ({
       wide: document.documentElement.scrollWidth - window.innerWidth,
