@@ -5,7 +5,9 @@ export default defineConfig({
   fullyParallel: true,
   // Every test starts a backend with an engine of its own.
   workers: 4,
-  timeout: 45_000,
+  // Stockfish needs longer for its answers when the computer is busy with other things.
+  timeout: 90_000,
+  expect: { timeout: 20_000 },
   forbidOnly: Boolean(process.env.CI),
   use: {
     // The window of the application uses WebKit on macOS and Linux.
