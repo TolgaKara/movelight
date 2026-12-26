@@ -1,0 +1,12 @@
+pnpm-lock.yaml
+target/
+dist/
+dist-bridge/
+data/
+.cache/
+src/bindings/
+src-tauri/gen/
+src-tauri/icons/
+src/board/pieces/
+test-results/
+playwright-report/

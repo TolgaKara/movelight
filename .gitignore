@@ -1,0 +1,11 @@
+node_modules/
+target/
+dist/
+dist-bridge/
+/data/
+/.cache/
+src-tauri/gen/
+src-tauri/binaries/
+test-results/
+playwright-report/
+.DS_Store
