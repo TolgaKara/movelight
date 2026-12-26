@@ -1,0 +1,19 @@
+[package]
+name = "movelight-data-builder"
+description = "Downloads the open Lichess data and turns it into the files Movelight reads"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+csv = "1"
+movelight-core.workspace = true
+reqwest = { workspace = true, features = ["blocking"] }
+rusqlite.workspace = true
+sha2 = "0.10"
+zstd = "0.13"
+
+[lints]
+workspace = true
