@@ -1,0 +1,15 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "bundle": {
+    "externalBin": ["binaries/stockfish"],
+    "resources": {
+      "../data/puzzles.db": "data/puzzles.db",
+      "../data/book.db": "data/book.db",
+      "../LICENSE": "licenses/Movelight.txt",
+      "../THIRD_PARTY.md": "licenses/THIRD_PARTY.md",
+      "binaries/STOCKFISH-LICENSE.txt": "licenses/Stockfish.txt",
+      "../src/board/pieces/LICENSE.txt": "licenses/Chessnut.txt",
+      "../node_modules/@fontsource-variable/overpass/LICENSE": "licenses/Overpass.txt"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- A direction sign that points the way a knight moves: two up, one to the right. -->
+  <rect x="100" y="100" width="824" height="824" rx="186" fill="#006a4e"/>
+  <rect x="143" y="143" width="738" height="738" rx="146" fill="none" stroke="#fff" stroke-width="26"/>
+  <path d="M390 768V434q0-52 52-52h118" fill="none" stroke="#fff" stroke-width="108"/>
+  <path d="M548 232l208 150-208 150z" fill="#fff" stroke="#fff" stroke-width="20" stroke-linejoin="round"/>
+</svg>

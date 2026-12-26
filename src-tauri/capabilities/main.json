@@ -1,0 +1,19 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main",
+  "description": "What the window may do besides calling the commands of Movelight",
+  "windows": ["main"],
+  "permissions": [
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    {
+      "identifier": "opener:allow-open-url",
+      "allow": [
+        { "url": "https://lichess.org/*" },
+        { "url": "https://database.lichess.org/*" },
+        { "url": "https://www.chess.com/*" },
+        { "url": "https://github.com/*" }
+      ]
+    }
+  ]
+}
