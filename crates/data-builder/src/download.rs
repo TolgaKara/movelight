@@ -26,6 +26,15 @@ pub struct Sources {
     pub broadcasts: Vec<PathBuf>,
 }
 
+impl Sources {
+    pub fn remove(self) -> Result<()> {
+        for file in self.openings.iter().chain(&self.broadcasts).chain([&self.puzzles]) {
+            fs::remove_file(file)?;
+        }
+        Ok(())
+    }
+}
+
 pub fn fetch_all(cache: &Path) -> Result<Sources> {
     let client = Client::builder()
         .user_agent("chess-trainer-desktop/1.0")

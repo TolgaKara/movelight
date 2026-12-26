@@ -1,10 +1,11 @@
 //! Builds `data/puzzles.db` and `data/book.db` from the open Lichess data.
 //!
 //! ```text
-//! movelight-data-builder [--cache DIR] [--out DIR]
+//! movelight-data-builder [--cache DIR] [--out DIR] [--keep-downloads]
 //! ```
 //!
-//! Downloads are kept in the cache and used again. See THIRD_PARTY.md for the licences.
+//! The downloads take up 1 GB, so they are removed once they are no longer needed. See
+//! THIRD_PARTY.md for the licences.
 
 mod book;
 mod download;
@@ -22,11 +23,16 @@ type Result<T, E = Box<dyn Error + Send + Sync>> = std::result::Result<T, E>;
 fn main() -> Result<()> {
     let mut cache = PathBuf::from(".cache");
     let mut out = PathBuf::from("data");
+    let mut keep_downloads = false;
     let mut arguments = env::args().skip(1);
     while let Some(argument) = arguments.next() {
         let target = match argument.as_str() {
             "--cache" => &mut cache,
             "--out" => &mut out,
+            "--keep-downloads" => {
+                keep_downloads = true;
+                continue;
+            }
             other => return Err(format!("unknown argument {other}").into()),
         };
         *target = arguments.next().ok_or(format!("{argument} needs a folder"))?.into();
@@ -42,6 +48,9 @@ fn main() -> Result<()> {
         book::build(&sources.openings, &sources.broadcasts, &out.join("book.db"))?;
         puzzles.join().map_err(|_| "building the puzzles failed")?
     })?;
+    if !keep_downloads {
+        sources.remove()?;
+    }
     println!("Finished in {} seconds.", started.elapsed().as_secs());
     Ok(())
 }

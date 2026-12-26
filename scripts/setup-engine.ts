@@ -115,4 +115,5 @@ try {
 } finally {
   rmSync(unpacked, { recursive: true });
 }
+rmSync(archive);
 console.log(`Stockfish is ready: ${program}`);
