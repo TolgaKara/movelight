@@ -11,6 +11,7 @@ import {
   type Line,
   type Move,
   NEW_LINE,
+  other,
   replay,
 } from "../lib/chess.ts";
 import { useCoach, useKeys, useLoad } from "../lib/hooks.ts";
@@ -32,11 +33,12 @@ import {
   resign,
   startGame,
   takeBack,
+  turnOf,
 } from "./play-game.ts";
 
 const GUIDANCE: { value: Guidance; label: string }[] = [
   { value: "always", label: "Always" },
-  { value: "onRequest", label: "When I ask" },
+  { value: "onRequest", label: "On request" },
   { value: "never", label: "Never" },
 ];
 
@@ -86,12 +88,14 @@ function Preparation({
 }) {
   const { overview, settings, update } = useApp();
   const [seat, setSeat] = useState<Seat>(side ?? "white");
+  const [friend, setFriend] = useState(false);
   const moves = useMemo(() => replay(line), [line]);
   const fen = fenAt(line.start, moves, moves.length);
 
   function start() {
     const random = Math.random() < 0.5 ? "white" : "black";
-    startGame(line, seat === "random" ? random : seat, settings.level);
+    const chosen = seat === "random" ? random : seat;
+    startGame(line, chosen, friend ? null : settings.level);
     onStart();
   }
 
@@ -116,7 +120,7 @@ function Preparation({
         ]}
       />
       <Segments
-        label="Show me the way"
+        label={friend ? "Show both of you the way" : "Show me the way"}
         value={settings.guidance}
         options={GUIDANCE}
         onChange={(guidance) => {
@@ -126,13 +130,26 @@ function Preparation({
       <fieldset className="levels">
         <legend>Opponent</legend>
         <div>
+          <label>
+            <input
+              type="radio"
+              name="level"
+              checked={friend}
+              onChange={() => {
+                setFriend(true);
+              }}
+            />
+            <span>A friend</span>
+            <span className="soft">at this screen</span>
+          </label>
           {overview.levels.map((level) => (
             <label key={level.id}>
               <input
                 type="radio"
                 name="level"
-                checked={level.id === settings.level}
+                checked={!friend && level.id === settings.level}
                 onChange={() => {
+                  setFriend(false);
                   update({ level: level.id });
                 }}
               />
@@ -158,11 +175,16 @@ function Preparation({
 
 function Running({ game, onNewGame }: { game: Game; onNewGame: () => void }) {
   const { overview, settings, update } = useApp();
-  const { line, side, judgements } = game;
+  const { line, judgements } = game;
   const moves = useMemo(() => replay(line), [line]);
   const ending = useMemo(() => endingOf(line), [line]);
-  const over = game.resigned || ending !== null;
+  const over = game.resigned !== null || ending !== null;
   const count = moves.length;
+  const friend = game.level === null;
+  // The signs speak to whoever is to move at this screen.
+  const side = friend ? turnOf(game) : game.side;
+  const [turned, setTurned] = useState(false);
+  const orientation = turned ? other(game.side) : game.side;
 
   // Looking at an earlier position ends with the next move.
   const [view, setView] = useState({ of: line, ply: count });
@@ -205,7 +227,7 @@ function Running({ game, onNewGame }: { game: Game; onNewGame: () => void }) {
     () => new Map([...judgements].map(([at, { verdict }]) => [at, verdict])),
     [judgements],
   );
-  const lastOwn = isPlayersTurn(game) ? count - 1 : count;
+  const lastOwn = !friend && isPlayersTurn(game) ? count - 1 : count;
   const viewed = live ? lastOwn : ply;
   const judgement = judgements.get(viewed);
   const level = overview.levels.find(({ id }) => id === game.level);
@@ -221,8 +243,8 @@ function Running({ game, onNewGame }: { game: Game; onNewGame: () => void }) {
       }
       board={{
         fen: fenAt(line.start, moves, ply),
-        orientation: side,
-        label: `You play ${side}`,
+        orientation,
+        label: friend ? "A game between friends" : `You play ${side}`,
         lastMove: line.moves[ply - 1] ?? null,
         movable: live && yourTurn ? side : null,
         onMove: playMove,
@@ -239,10 +261,16 @@ function Running({ game, onNewGame }: { game: Game; onNewGame: () => void }) {
           </button>
         </Sign>
       ) : visible ? (
-        <GuideSign fen={now} side={side} orientation={side} advice={visible} />
+        <GuideSign
+          fen={now}
+          side={side}
+          orientation={orientation}
+          advice={visible}
+          shared={friend}
+        />
       ) : yourTurn ? (
         <Sign
-          title="Your move"
+          title={friend ? `${COLOURS[side]} to move` : "Your move"}
           text={
             error ?? (helping && mayHelp ? "Looking ahead…" : "What would you play?")
           }
@@ -257,7 +285,7 @@ function Running({ game, onNewGame }: { game: Game; onNewGame: () => void }) {
                 setAsked(line);
               }}
             >
-              Show me the way
+              {friend ? "Show us the way" : "Show me the way"}
             </button>
           )}
         </Sign>
@@ -283,7 +311,7 @@ function Running({ game, onNewGame }: { game: Game; onNewGame: () => void }) {
 
       {!over && (
         <Segments
-          label="Show me the way"
+          label={friend ? "Show both of you the way" : "Show me the way"}
           value={settings.guidance}
           options={GUIDANCE}
           onChange={(value) => {
@@ -307,6 +335,17 @@ function Running({ game, onNewGame }: { game: Game; onNewGame: () => void }) {
             Resign
           </button>
         )}
+        {friend && (
+          <button
+            type="button"
+            className="button"
+            onClick={() => {
+              setTurned(!turned);
+            }}
+          >
+            Turn the board
+          </button>
+        )}
         {!live && (
           <button
             type="button"
@@ -323,6 +362,8 @@ function Running({ game, onNewGame }: { game: Game; onNewGame: () => void }) {
     </Table>
   );
 }
+
+const COLOURS: Record<Side, string> = { white: "White", black: "Black" };
 
 function mateIn(winner: Side) {
   return { kind: "mate", value: winner === "white" ? 1 : -1 } as const;
@@ -351,6 +392,17 @@ function Result({
     </button>
   );
   if (ending?.kind === "checkmate") {
+    if (game.level === null) {
+      return (
+        <Sign
+          emoji="🏁"
+          title={`Checkmate, ${COLOURS[ending.winner]} won`}
+          text={`After ${number}.`}
+        >
+          {again}
+        </Sign>
+      );
+    }
     const won = ending.winner === game.side;
     return (
       <Sign
@@ -370,8 +422,13 @@ function Result({
       </Sign>
     );
   }
+  const quitter = game.level === null && game.resigned;
   return (
-    <Sign tone="stop" title="You resigned" text={`After ${number}.`}>
+    <Sign
+      tone="stop"
+      title={`${quitter ? COLOURS[quitter] : "You"} resigned`}
+      text={`After ${number}.`}
+    >
       {again}
     </Sign>
   );

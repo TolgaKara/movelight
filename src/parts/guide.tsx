@@ -73,6 +73,7 @@ export function GuideSign({
   side,
   orientation,
   advice,
+  shared = false,
   children,
 }: {
   fen: string;
@@ -80,6 +81,8 @@ export function GuideSign({
   side: Side;
   orientation: Side;
   advice: Advice;
+  /** Two people look at the sign, so it has to say which one of them it means. */
+  shared?: boolean;
   children?: ReactNode;
 }) {
   const best = advice.choices[0];
@@ -94,7 +97,7 @@ export function GuideSign({
       emoji={emoji}
       title={san}
       text={threat === null ? text : `Holds out the longest. ${text}`}
-      distances={distances(advice, side)}
+      distances={distances(advice, side, shared)}
     >
       {children}
     </Sign>
@@ -102,17 +105,23 @@ export function GuideSign({
 }
 
 /** How far it is to checkmate, and what the player can hope for until then. */
-export function distances(advice: Advice, side: Side): Distance[] {
+export function distances(advice: Advice, side: Side, shared = false): Distance[] {
   const score = advice.choices[0]?.score;
   if (!score) return [];
+  const name = side === "white" ? "White" : "Black";
   const own = mateFor(score, side);
   const threat = mateFor(score, other(side));
   if (threat !== null) {
-    return [{ label: "Checkmate against you", value: moves(threat) }];
+    return [
+      { label: `Checkmate against ${shared ? name : "you"}`, value: moves(threat) },
+    ];
   }
   return [
     { label: "Checkmate", value: own === null ? "not in sight" : moves(own) },
-    { label: "Your chances", value: `${Math.round(chancesFor(score, side))} %` },
+    {
+      label: shared ? `Chances for ${name}` : "Your chances",
+      value: `${Math.round(chancesFor(score, side))} %`,
+    },
   ];
 }
 

@@ -1,5 +1,5 @@
-// A game against Stockfish. It lives outside of the screen, so it survives a look at the
-// other screens.
+// A game against Stockfish, or against a friend at the same screen. It lives outside of the
+// screen, so it survives a look at the other screens.
 
 import { backend, messageOf } from "../lib/backend.ts";
 import { endingOf, type Line, other, sideToMove } from "../lib/chess.ts";
@@ -8,12 +8,14 @@ import type { Judgement, Side } from "../lib/types.ts";
 
 export interface Game {
   line: Line;
-  /** The player's colour. */
+  /** The player's colour. With a friend, only where the board starts out. */
   side: Side;
-  level: number;
+  /** How strong Stockfish plays, or nothing if a friend plays. */
+  level: number | null;
   /** By the number of the move, counted from 1. */
   judgements: ReadonlyMap<number, Judgement>;
-  resigned: boolean;
+  /** Who gave up. */
+  resigned: Side | null;
   error: string | null;
 }
 
@@ -22,13 +24,13 @@ export const currentGame = createStore<Game | null>(null);
 /** An answer without any delay would feel like a slap. */
 const SHORTEST_THOUGHT = 450;
 
-export function startGame(line: Line, side: Side, level: number): void {
+export function startGame(line: Line, side: Side, level: number | null): void {
   const game = {
     line,
     side,
     level,
     judgements: new Map(),
-    resigned: false,
+    resigned: null,
     error: null,
   };
   currentGame.set(() => game);
@@ -36,10 +38,14 @@ export function startGame(line: Line, side: Side, level: number): void {
   void answer();
 }
 
+export function turnOf({ line }: Game): Side {
+  const first = sideToMove(line.start);
+  return line.moves.length % 2 === 0 ? first : other(first);
+}
+
+/** Whether somebody at this screen is to move. With a friend, that is always so. */
 export function isPlayersTurn(game: Game): boolean {
-  const first = sideToMove(game.line.start);
-  const now = game.line.moves.length % 2 === 0 ? first : other(first);
-  return now === game.side;
+  return game.level === null || turnOf(game) === game.side;
 }
 
 export function playMove(uci: string): void {
@@ -50,18 +56,19 @@ export function playMove(uci: string): void {
   void answer();
 }
 
-/** Goes back to the player's last decision. */
+/** Goes back to the last decision of a person. */
 export function takeBack(): void {
   currentGame.set((game) => {
     if (!game) return null;
-    const count = game.line.moves.length - (isPlayersTurn(game) ? 2 : 1);
+    const answered = game.level !== null && isPlayersTurn(game);
+    const count = game.line.moves.length - (answered ? 2 : 1);
     if (count < 0) return game;
     const judgements = [...game.judgements].filter(([ply]) => ply <= count);
     return {
       ...game,
       line: { ...game.line, moves: game.line.moves.slice(0, count) },
       judgements: new Map(judgements),
-      resigned: false,
+      resigned: null,
       error: null,
     };
   });
@@ -70,11 +77,14 @@ export function takeBack(): void {
 }
 
 export function resign(): void {
-  currentGame.set((game) => game && { ...game, resigned: true });
+  currentGame.set(
+    (game) =>
+      game && { ...game, resigned: game.level === null ? turnOf(game) : game.side },
+  );
 }
 
 export function isOver(game: Game): boolean {
-  return game.resigned || endingOf(game.line) !== null;
+  return game.resigned !== null || endingOf(game.line) !== null;
 }
 
 function append(game: Game, uci: string): void {
@@ -82,10 +92,10 @@ function append(game: Game, uci: string): void {
   currentGame.set(() => ({ ...game, line, error: null }));
 }
 
-/** Lets the opponent move if it is their turn. */
+/** Lets Stockfish move if it is its turn. */
 export async function answer(): Promise<void> {
   const game = currentGame.get();
-  if (!game || isPlayersTurn(game) || isOver(game)) return;
+  if (!game || game.level === null || isPlayersTurn(game) || isOver(game)) return;
   // The player may take back a move or start over in the meantime.
   const isCurrent = () => currentGame.get()?.line === game.line;
   try {
