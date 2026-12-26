@@ -2613,7 +2613,7 @@ dependencies = [
 
 [[package]]
 name = "movelight"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "axum",
  "futures-util",
@@ -2632,7 +2632,7 @@ dependencies = [
 
 [[package]]
 name = "movelight-core"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "axum",
  "cozy-chess",
@@ -2649,7 +2649,7 @@ dependencies = [
 
 [[package]]
 name = "movelight-data-builder"
-version = "1.0.0"
+version = "1.1.0"
 dependencies = [
  "csv",
  "movelight-core",
