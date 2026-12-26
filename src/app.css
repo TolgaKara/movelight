@@ -1,0 +1,59 @@
+.shell {
+  display: grid;
+  grid-template-columns: 158px minmax(0, 1fr);
+  height: 100%;
+}
+
+.shell > main {
+  min-width: 0;
+  height: 100%;
+  overflow-y: auto;
+}
+
+.navigation {
+  padding: 22px 0 22px 10px;
+}
+
+.navigation button {
+  position: relative;
+  width: 100%;
+  padding: 8px 10px 5px 26px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--ink-soft);
+  font-size: 16px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.navigation button:hover {
+  color: var(--ink);
+}
+
+.navigation button[aria-current] {
+  color: var(--ink);
+  font-weight: 800;
+}
+
+/* You are here. */
+.navigation button[aria-current]::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 6px;
+  width: 0;
+  height: 0;
+  border: 7px solid transparent;
+  border-right-width: 0;
+  border-left: 11px solid var(--accent);
+  transform: translateY(-50%);
+}
+
+.alone {
+  display: grid;
+  place-content: center;
+  height: 100%;
+  padding: 24px;
+}

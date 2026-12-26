@@ -1,0 +1,69 @@
+.result-bar,
+.result-legend {
+  --white: #cdcfc8;
+  --draw: #949da3;
+  --black: #2a2f32;
+  --win: var(--go);
+  --loss: var(--stop);
+}
+
+:root[data-theme="dark"] :is(.result-bar, .result-legend) {
+  --white: #eceeea;
+  --draw: #858e94;
+  --black: #111315;
+  --loss: #e4465e;
+}
+
+.result-bar {
+  display: flex;
+  gap: 2px;
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.result-bar > span {
+  flex-basis: 0;
+}
+
+:is(.result-bar, .result-legend) [data-kind="white"] {
+  background: var(--white);
+}
+
+:is(.result-bar, .result-legend) [data-kind="draw"] {
+  background: var(--draw);
+}
+
+:is(.result-bar, .result-legend) [data-kind="black"] {
+  background: var(--black);
+}
+
+:is(.result-bar, .result-legend) [data-kind="win"] {
+  background: var(--win);
+}
+
+:is(.result-bar, .result-legend) [data-kind="loss"] {
+  background: var(--loss);
+}
+
+.result-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+.result-legend > li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.result-legend span {
+  width: 12px;
+  height: 8px;
+  border-radius: 2px;
+  /* Black would disappear at night. */
+  box-shadow: 0 0 0 1px var(--line);
+}

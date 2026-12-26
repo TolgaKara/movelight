@@ -1,0 +1,297 @@
+@import "@fontsource-variable/overpass";
+@import "@fontsource-variable/overpass-mono";
+
+:root {
+  --text-font: "Overpass Variable", system-ui, sans-serif;
+  --notation-font: "Overpass Mono Variable", ui-monospace, monospace;
+
+  /* Every colour means the same as on the road, by day and by night. */
+  --guide: #006a4e;
+  --go: #00a06a;
+  --warning: #ffb81c;
+  --stop: #c8102e;
+  --info: #00529b;
+  --culture: #6b3f20;
+
+  --square-light: #e8e7e1;
+  --square-dark: #8c959d;
+  --square-dark-ink: #6a737b;
+  --square-played: rgb(255 184 28 / 0.45);
+  --square-selected: rgb(0 160 106 / 0.5);
+  --square-selected-solid: #bfe5d5;
+  --square-target: rgb(0 90 66 / 0.45);
+
+  /* Daylight: concrete and paint. */
+  color-scheme: light;
+  --ground: #e2e4e1;
+  --panel: #f4f5f3;
+  --raised: #ffffff;
+  --line: #c3c8c3;
+  --ink: #1c2220;
+  --ink-soft: #535e59;
+  --accent: #006a4e;
+  --problem: #b00d28;
+  --focus: #0a63c9;
+
+  font: 400 15px/1.45 var(--text-font);
+  color: var(--ink);
+  background: var(--ground);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Night: asphalt. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #232629;
+  --panel: #2c3033;
+  --raised: #383d41;
+  --line: #474d51;
+  --ink: #eef0ee;
+  --ink-soft: #a9b1ae;
+  --accent: #4cc79a;
+  --problem: #ff8d98;
+  --focus: #7db7ff;
+  --square-light: #d6d6d0;
+  --square-dark: #778089;
+  --square-dark-ink: #59626a;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  cursor: default;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1 {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-size: 18px;
+  font-weight: 750;
+  line-height: 1.25;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 7px 14px 5px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--raised);
+  font-weight: 650;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.button:hover:not(:disabled) {
+  border-color: var(--ink-soft);
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.button[data-kind="main"] {
+  border-color: var(--guide);
+  background: var(--guide);
+  color: #fff;
+}
+
+.button[data-kind="main"]:hover:not(:disabled) {
+  background: #00573f;
+}
+
+.button[data-kind="quiet"] {
+  border-color: transparent;
+  background: none;
+  color: var(--ink-soft);
+}
+
+.button[data-kind="quiet"]:hover:not(:disabled) {
+  color: var(--ink);
+}
+
+.field {
+  min-height: 36px;
+  padding: 6px 10px 4px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--raised);
+}
+
+select.field {
+  padding-right: 30px;
+  appearance: none;
+  background:
+    linear-gradient(45deg, transparent 50%, var(--ink-soft) 0) right 16px center / 6px
+      6px no-repeat,
+    linear-gradient(-45deg, transparent 50%, var(--ink-soft) 0) right 10px center / 6px
+      6px no-repeat,
+    var(--raised);
+}
+
+.field::placeholder {
+  color: var(--ink-soft);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Text buttons line up with the text around them. */
+.row > .button[data-kind="quiet"]:first-child {
+  margin-left: -14px;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.soft {
+  color: var(--ink-soft);
+}
+
+.number {
+  font-variant-numeric: tabular-nums;
+}
+
+.notation {
+  font-family: var(--notation-font);
+  font-weight: 550;
+}
+
+.reader-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  max-width: 1080px;
+  min-height: 100%;
+  padding: 24px;
+}
+
+.tight {
+  gap: 6px;
+}
+
+.push-down {
+  margin-top: auto;
+}
+
+/* A few numbers in a row, with small names above them. */
+.facts {
+  display: flex;
+  gap: 24px;
+}
+
+.facts dt {
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+.facts dd {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.page.settings {
+  max-width: 560px;
+}
+
+.settings > section + section {
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.keys > div {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+}
+
+.keys dt {
+  font-weight: 700;
+}

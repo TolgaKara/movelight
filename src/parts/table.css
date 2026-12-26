@@ -1,0 +1,44 @@
+.table {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(312px, 28vw, 420px);
+  gap: 24px;
+  height: 100%;
+  padding: 24px;
+}
+
+.table-board {
+  container-type: size;
+}
+
+.table-board > div {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.table-board .board {
+  width: min(100cqw, 100cqh);
+}
+
+.table-board > div:has(.eval-bar) .board {
+  width: min(100cqw - 40px, 100cqh);
+}
+
+.table-side {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+  /* Only small windows need this. The margin leaves room for the focus ring. */
+  margin: -6px;
+  padding: 6px;
+  overflow-y: auto;
+}
+
+.table-side > :is(.scoresheet, .scoresheet-space) {
+  flex: 1 1 0;
+}
+
+.table-side > .scoresheet {
+  min-height: 92px;
+}

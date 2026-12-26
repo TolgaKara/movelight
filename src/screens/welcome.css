@@ -1,0 +1,15 @@
+.welcome {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: min(520px, 90vw);
+}
+
+.welcome .choices button {
+  min-height: 44px;
+  font-size: 16px;
+}
+
+.welcome .field {
+  width: 90px;
+}

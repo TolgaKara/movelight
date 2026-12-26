@@ -1,0 +1,144 @@
+.sign {
+  --plate: var(--guide);
+  --legend: #fff;
+  position: relative;
+  padding: 24px 26px 20px;
+  border-radius: 16px;
+  background: var(--plate);
+  color: var(--legend);
+}
+
+/* The painted border runs a little inside the edge of the plate. */
+.sign::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 3px solid var(--legend);
+  border-radius: 11px;
+  pointer-events: none;
+}
+
+.sign[data-tone="warning"] {
+  --plate: var(--warning);
+  --legend: #17150f;
+}
+
+.sign[data-tone="stop"] {
+  --plate: var(--stop);
+}
+
+.sign[data-tone="info"] {
+  --plate: var(--info);
+}
+
+.sign[data-tone="culture"] {
+  --plate: var(--culture);
+}
+
+.sign-legend {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 76px;
+}
+
+.sign-direction {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  overflow: visible;
+}
+
+.sign-direction path {
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 13;
+  stroke-linejoin: round;
+}
+
+.sign-direction path + path {
+  fill: currentcolor;
+  stroke-width: 4;
+}
+
+.sign-words {
+  min-width: 0;
+}
+
+.sign-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 12px;
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+/* Words need less room than a move. */
+.sign:not(:has(.sign-direction)) .sign-title {
+  font-size: 28px;
+}
+
+.sign-emoji {
+  font-size: 0.78em;
+}
+
+.sign-text {
+  margin-top: 4px;
+  font-size: 16px;
+  font-weight: 550;
+  line-height: 1.3;
+  text-wrap: pretty;
+}
+
+.sign-distances {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 2px solid var(--legend);
+}
+
+.sign-distances > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.sign-distances dd {
+  font-variant-numeric: tabular-nums;
+}
+
+.sign-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.sign .button {
+  border: 2px solid var(--legend);
+  background: transparent;
+  color: var(--legend);
+}
+
+.sign .button:hover:not(:disabled) {
+  background: var(--legend);
+  color: var(--plate);
+}
+
+.sign .button[data-kind="main"] {
+  background: var(--legend);
+  color: var(--plate);
+}
+
+.sign .button[data-kind="main"]:hover:not(:disabled) {
+  opacity: 0.88;
+}
+
+.sign :focus-visible {
+  outline-color: var(--legend);
+}

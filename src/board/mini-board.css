@@ -1,0 +1,27 @@
+.mini-board {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 4px;
+  overflow: hidden;
+  contain: paint;
+}
+
+.mini-board > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--square-light);
+  fill: var(--square-dark);
+}
+
+.mini-board > :not(svg) {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 12.5%;
+  height: 12.5%;
+}
+
+.mini-board-alarm {
+  background: rgb(200 16 46 / 0.75);
+}

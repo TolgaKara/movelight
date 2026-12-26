@@ -1,0 +1,76 @@
+.levels {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 120px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.levels > legend {
+  margin-bottom: 6px;
+  padding: 0;
+  font-weight: 650;
+}
+
+.levels > div {
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--raised);
+}
+
+.levels label {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 14px 4px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.levels label + label {
+  border-top: 1px solid var(--line);
+}
+
+.levels label:hover {
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+
+.levels label:has(input:checked) {
+  background: var(--guide);
+  color: #fff;
+}
+
+.levels label:has(input:checked) .soft {
+  color: inherit;
+}
+
+.levels label:has(input:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
+}
+
+.levels input {
+  position: absolute;
+  opacity: 0;
+}
+
+.comment {
+  text-wrap: pretty;
+}
+
+.book-note {
+  display: flex;
+  flex-direction: column;
+  padding-left: 12px;
+  border-left: 5px solid var(--info);
+  font-size: 14px;
+}
+
+:root[data-theme="dark"] .book-note {
+  border-color: #4a90d9;
+}

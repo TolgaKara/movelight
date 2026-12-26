@@ -1,0 +1,229 @@
+.board {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 6px;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  /* Nothing inside can change the layout around the board. */
+  contain: strict;
+}
+
+.board-squares {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template: repeat(8, 1fr) / repeat(8, 1fr);
+}
+
+.board-square {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  font: 600 clamp(9px, 1.8cqmin, 14px) / 1 var(--text-font);
+  cursor: default;
+}
+
+.board-square[data-shade="light"] {
+  background-color: var(--square-light);
+  color: var(--square-dark-ink);
+}
+
+.board-square[data-shade="dark"] {
+  background-color: var(--square-dark);
+  color: var(--square-light);
+}
+
+.board-square[data-played] {
+  background-image: linear-gradient(var(--square-played), var(--square-played));
+}
+
+.board-square[aria-pressed="true"],
+.board-square[data-hint] {
+  background-image: linear-gradient(var(--square-selected), var(--square-selected));
+}
+
+.board-square[data-target="move"]::after {
+  content: "";
+  position: absolute;
+  inset: 36%;
+  border-radius: 50%;
+  background: var(--square-target);
+}
+
+.board-square[data-target="capture"]::after {
+  content: "";
+  position: absolute;
+  inset: 4%;
+  border-radius: 50%;
+  border: clamp(3px, 0.7cqmin, 6px) solid var(--square-target);
+}
+
+.board-square:focus-visible {
+  z-index: 1;
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
+}
+
+.board-rank,
+.board-file {
+  position: absolute;
+  pointer-events: none;
+}
+
+.board-rank {
+  top: 5%;
+  left: 5%;
+}
+
+.board-file {
+  right: 6%;
+  bottom: 4%;
+}
+
+.board[data-movable] .board-square {
+  cursor: grab;
+}
+
+.board-piece,
+.board-drop,
+.board-badge,
+.promotion > button {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 12.5%;
+  height: 12.5%;
+}
+
+.board-piece {
+  padding: 0.6%;
+  pointer-events: none;
+  transition: transform 170ms cubic-bezier(0.3, 0.1, 0.2, 1);
+  will-change: transform;
+}
+
+.board-piece[data-dragged] {
+  z-index: 3;
+  transition: none;
+}
+
+.board:has([data-dragged]) .board-square {
+  cursor: grabbing;
+}
+
+.board-drop {
+  pointer-events: none;
+  box-shadow: inset 0 0 0 4px var(--square-target);
+}
+
+.board-arrows {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.arrow {
+  --arrow: var(--go);
+  fill: none;
+  stroke-linejoin: round;
+}
+
+.arrow[data-tone="played"] {
+  --arrow: var(--stop);
+}
+
+.arrow[data-tone="book"] {
+  --arrow: var(--info);
+}
+
+.arrow[data-tone="other"],
+.arrow[data-tone="book"] {
+  opacity: 0.62;
+}
+
+.arrow-edge {
+  stroke: #fff;
+  stroke-width: 0.27;
+}
+
+.arrow-edge + .arrow-edge {
+  stroke-width: 0.11;
+}
+
+.arrow-shaft {
+  stroke: var(--arrow);
+  stroke-width: 0.17;
+}
+
+.arrow-head {
+  fill: var(--arrow);
+}
+
+.board-badge {
+  z-index: 2;
+  pointer-events: none;
+}
+
+.board-badge > span {
+  position: absolute;
+  top: -4%;
+  right: -4%;
+  display: grid;
+  place-items: center;
+  width: 46%;
+  height: 46%;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.35);
+  font-size: clamp(11px, 2.7cqmin, 24px);
+  line-height: 1;
+  animation: badge 160ms ease-out;
+}
+
+@keyframes badge {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+}
+
+.promotion {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: rgb(0 0 0 / 0.45);
+}
+
+.promotion > button {
+  padding: 0.6%;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+}
+
+.promotion > button:is(:hover, :focus-visible) {
+  background: var(--square-selected-solid);
+}
+
+.promotion img {
+  display: block;
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .board-piece {
+    transition: none;
+  }
+
+  .board-badge > span {
+    animation: none;
+  }
+}

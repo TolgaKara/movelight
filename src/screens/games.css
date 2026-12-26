@@ -1,0 +1,79 @@
+.import {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+}
+
+.import > p {
+  flex: 1 1 160px;
+  /* On one line with the words in the fields. */
+  padding-bottom: 6px;
+}
+
+.spread {
+  justify-content: space-between;
+}
+
+.table-list {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.table-list :is(th, td) {
+  padding: 8px 14px 6px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.table-list th {
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.table-list .number {
+  text-align: right;
+}
+
+.table-list td:first-child.number {
+  text-align: left;
+  white-space: nowrap;
+}
+
+.table-list button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 650;
+  text-align: left;
+  cursor: pointer;
+}
+
+.table-list tbody tr:has(button) {
+  cursor: pointer;
+}
+
+.table-list tbody tr:has(button):hover {
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+}
+
+.table-list-bar {
+  width: 28%;
+}
+
+.result {
+  font-weight: 700;
+}
+
+.result[data-result="win"] {
+  color: var(--accent);
+}
+
+.result[data-result="loss"] {
+  color: var(--problem);
+}

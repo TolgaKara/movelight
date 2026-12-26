@@ -1,0 +1,58 @@
+.scoresheet {
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--raised);
+  font-family: var(--notation-font);
+  font-size: 14px;
+}
+
+.scoresheet > li {
+  display: grid;
+  grid-template-columns: 40px 1fr 1fr;
+  align-items: stretch;
+}
+
+.scoresheet > li + li {
+  border-top: 1px solid var(--line);
+}
+
+.scoresheet-number {
+  display: grid;
+  place-items: center;
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.scoresheet-move {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 30px;
+  padding: 3px 10px 1px;
+  border: 0;
+  border-left: 1px solid var(--line);
+  background: none;
+  font-weight: 550;
+  text-align: left;
+  cursor: pointer;
+}
+
+.scoresheet-move > span {
+  font-size: 12px;
+}
+
+.scoresheet-move:hover {
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+
+.scoresheet-move[aria-current] {
+  background: var(--guide);
+  color: #fff;
+}
+
+.scoresheet-move:focus-visible {
+  outline-offset: -3px;
+}

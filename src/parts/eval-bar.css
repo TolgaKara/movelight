@@ -1,0 +1,52 @@
+.eval-bar {
+  position: relative;
+  width: 30px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #33383b;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.eval-bar-white {
+  position: absolute;
+  inset: 0;
+  background: #fbfbf9;
+  transform-origin: bottom;
+  transition: transform 260ms ease-out;
+}
+
+.eval-bar[data-orientation="black"] .eval-bar-white {
+  transform-origin: top;
+}
+
+.eval-bar-score {
+  position: absolute;
+  left: 0;
+  right: 0;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  text-align: center;
+}
+
+/* The number stands on the side that is better. */
+.eval-bar-score[data-on="white"] {
+  bottom: 6px;
+  color: #22282a;
+}
+
+.eval-bar-score[data-on="black"] {
+  top: 8px;
+  color: #fbfbf9;
+}
+
+.eval-bar[data-orientation="black"] .eval-bar-score[data-on="white"] {
+  top: 8px;
+  bottom: auto;
+}
+
+.eval-bar[data-orientation="black"] .eval-bar-score[data-on="black"] {
+  top: auto;
+  bottom: 6px;
+}

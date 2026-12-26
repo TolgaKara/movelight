@@ -1,0 +1,68 @@
+.bot-setup {
+  max-width: 760px;
+}
+
+.steps {
+  counter-reset: step;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.steps > li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 32px 1fr auto;
+  align-items: start;
+  gap: 14px;
+}
+
+.steps > li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding-top: 3px;
+  border-radius: 6px;
+  background: var(--guide);
+  color: #fff;
+  font-weight: 750;
+  line-height: 1;
+}
+
+.steps code {
+  display: block;
+  margin-top: 8px;
+  padding: 10px 12px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--raised);
+  font: 500 13px/1.5 var(--notation-font);
+  overflow-wrap: anywhere;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.steps .field {
+  width: 320px;
+}
+
+.bot-lobby {
+  display: grid;
+  grid-template-columns: minmax(300px, 1fr) minmax(0, 1.2fr);
+  align-items: start;
+}
+
+.bot-opponents {
+  max-height: 330px;
+}
+
+.bot-log {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 190px;
+  overflow-y: auto;
+  font-size: 14px;
+}
