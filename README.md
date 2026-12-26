@@ -18,6 +18,9 @@ always, only when you ask, or never.
 | ---- | ------ | ------- | ------ | ----- | ------ | --------- | --------- |
 | move | attack | capture | defend | check | castle | promotion | checkmate |
 
+**Play with a friend.** Two people, one board. The signs are there for both of you, so
+nobody has to know the way beforehand.
+
 **Learn openings from strong players.** See what players rated 2200 and higher chose in
 more than 260,000 tournament games, find any of 3,865 named openings, and replay model
 games. Then practise a line, first with arrows and later from memory.
@@ -32,7 +35,7 @@ five endgames against the bare king.
 finds the moments that cost you points, and Movelight turns them into exercises.
 
 **Run a Lichess bot.** Let Stockfish play on Lichess through the official bot API. This
-needs an account of its own with the title BOT.
+needs an account of its own with the title BOT, which you connect in the settings.
 
 | Openings                                                                                                            | Review                                                                                              | Checkmates                                                                               |
 | ------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
@@ -41,8 +44,9 @@ needs an account of its own with the title BOT.
 ## Fair play
 
 Movelight is for training. It does not look at your screen or your browser, and it imports
-only games that are over, so it cannot help in a running game against a person. Using an
-engine there breaks the rules of every chess site. Train here, then win on your own.
+only games that are over. Against a person, its signs belong on the table: play on one
+screen, where both of you see them. Using an engine in secret is cheating and breaks the
+rules of every chess site. Train here, then win on your own.
 
 ## Install it
 
@@ -61,8 +65,11 @@ pnpm build
 ```
 
 `setup:engine` downloads Stockfish for your computer. `setup:data` downloads about 1 GB
-from Lichess and turns it into 350 MB of training data. The finished application is in
-`target/release/bundle`.
+from Lichess, turns it into 350 MB of training data and removes the downloads again. The
+finished application is in `target/release/bundle` and takes up 440 MB.
+
+Move it to where you keep your applications. After that, `cargo clean` removes the
+`target` folder, which holds several gigabytes of files that only the build needs.
 
 Movelight is developed on a Mac with Apple silicon. It should also run on Windows and
 Linux, but nobody has tried that yet.
@@ -75,7 +82,7 @@ Linux, but nobody has tried that yet.
 | `pnpm test`        | Tests the interface and the chess logic                                           |
 | `pnpm test:engine` | Tests with the real engine and the real training data                             |
 | `pnpm test:e2e`    | Clicks through the whole application (`pnpm exec playwright install webkit` once) |
-| `pnpm test:window` | Wins an endgame in the real window, which stays invisible                         |
+| `pnpm test:window` | Wins an endgame in the real window, which stays invisible, and listens to it      |
 | `pnpm lint`        | Checks the code with ESLint and Clippy                                            |
 | `pnpm typecheck`   | Checks the types                                                                  |
 | `pnpm format`      | Formats everything                                                                |
